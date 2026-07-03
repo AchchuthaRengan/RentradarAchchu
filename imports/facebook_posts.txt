@@ -1,0 +1,9 @@
+# Paste copied Facebook post blocks here.
+#
+# Format:
+# ---POST---
+# source_url: https://facebook.com/...
+# text:
+# Private room available in fully furnished 3BHK near Whitefield.
+# Rent 19k, deposit 60k.
+# ---END---

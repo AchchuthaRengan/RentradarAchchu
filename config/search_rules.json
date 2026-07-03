@@ -1,0 +1,101 @@
+{
+  "target": {
+    "areas": [
+      "ITPL",
+      "Whitefield",
+      "Pattandur Agrahara",
+      "Nallurhalli",
+      "Kundalahalli",
+      "Hoodi",
+      "Kadugodi"
+    ],
+    "max_rent": 20000,
+    "ideal_deposit_min": 30000,
+    "ideal_deposit_max": 80000,
+    "ideal_metro_walk_km": 0.5,
+    "max_metro_walk_km": 1.0
+  },
+  "telegram": {
+    "perfect_score": 92,
+    "urgent_score": 85,
+    "max_alerts_per_run": 10,
+    "send_run_summary": true
+  },
+  "sources": {
+    "rentradar": {
+      "enabled": true,
+      "mode": "primary",
+      "frequency_minutes": 15,
+      "options": {
+        "max_cards": 40
+      }
+    },
+    "manual_import": {
+      "enabled": true,
+      "mode": "manual",
+      "frequency_minutes": 15,
+      "path": "imports/manual_posts.txt"
+    },
+    "facebook_manual": {
+      "enabled": true,
+      "mode": "manual",
+      "frequency_minutes": 15,
+      "path": "imports/facebook_posts.txt"
+    },
+    "nobroker": {
+      "enabled": true,
+      "mode": "focused",
+      "frequency_minutes": 60,
+      "options": {
+        "max_cards": 30
+      }
+    },
+    "housing": {
+      "enabled": false,
+      "mode": "fallback",
+      "frequency_minutes": 240,
+      "options": {
+        "max_cards": 20
+      }
+    },
+    "magicbricks": {
+      "enabled": false,
+      "mode": "fallback",
+      "frequency_minutes": 240,
+      "options": {
+        "max_cards": 20
+      }
+    },
+    "google_indexed": {
+      "enabled": false,
+      "mode": "daily",
+      "frequency_minutes": 1440,
+      "options": {
+        "max_results": 20
+      }
+    }
+  },
+  "reject_keywords": [
+    "PG",
+    "hostel",
+    "double sharing",
+    "triple sharing",
+    "unfurnished",
+    "semi furnished",
+    "token before visit",
+    "deposit before visit",
+    "sale",
+    "resale"
+  ],
+  "bonus_keywords": [
+    "premium society",
+    "gated society",
+    "attached bathroom",
+    "balcony",
+    "cook",
+    "maid",
+    "maintenance included",
+    "peaceful",
+    "spacious"
+  ]
+}

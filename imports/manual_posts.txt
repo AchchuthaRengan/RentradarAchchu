@@ -1,0 +1,9 @@
+# Paste copied WhatsApp/LinkedIn/friend-shared rental lead blocks here.
+#
+# Format:
+# ---POST---
+# source_url:
+# text:
+# Fully furnished 1BHK near Hoodi.
+# Rent 20k, deposit 60k.
+# ---END---

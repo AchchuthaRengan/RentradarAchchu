@@ -1,0 +1,63 @@
+name: Collect Rental Leads
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rental-radar-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      RENTRADAR_USERNAME: ${{ secrets.RENTRADAR_USERNAME }}
+      RENTRADAR_PASSWORD: ${{ secrets.RENTRADAR_PASSWORD }}
+      RENTRADAR_START_URL: ${{ vars.RENTRADAR_START_URL }}
+      RENTRADAR_ENABLED: ${{ vars.RENTRADAR_ENABLED || 'true' }}
+      HEADLESS: ${{ vars.HEADLESS || 'true' }}
+      TIMEZONE: ${{ vars.TIMEZONE || 'Asia/Kolkata' }}
+      MIN_URGENT_SCORE: ${{ vars.MIN_URGENT_SCORE || '85' }}
+      MIN_PERFECT_SCORE: ${{ vars.MIN_PERFECT_SCORE || '92' }}
+      MAX_TELEGRAM_ALERTS_PER_RUN: ${{ vars.MAX_TELEGRAM_ALERTS_PER_RUN || '10' }}
+      SEND_RUN_SUMMARY: ${{ vars.SEND_RUN_SUMMARY || 'true' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Install Playwright Chromium
+        run: python -m playwright install --with-deps chromium
+
+      - name: Run collection job
+        run: python jobs/collect_and_telegram.py
+
+      - name: Upload debug artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rental-radar-artifacts
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
